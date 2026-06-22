@@ -1,0 +1,44 @@
+﻿name: "Estrutura de diretórios e Arquivos"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  demonstrando_estrutura:
+    name: "Demonstrando estrutura Básica"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Mostrar estrutura .github/workflows
+        run: |
+          echo " == ESTRUTURA DE DIRETÓRIOS E ARQUIVOS .github/workflows == "
+          ls -la .github/workflows
+          echo ""
+          echo "Total de workflows: $(ls -1 .github/workflows | wc -l)"
+
+      - name: Elementos obrigatórios do workflow
+        run: |
+          echo " == ELEMENTOS OBRIGATÓRIOS DO WORKFLOW == "
+          echo "1. name: Nome do Workflow"
+          echo "2. on: Evento que dispara o workflow"
+          echo "3. jobs: Conjunto de trabalhos a serem executados"
+          echo "4. runs-on: Ambiente de execução do trabalho"
+          echo "5. steps: Passos a serem executados dentro do trabalho"
+          echo ""
+          echo "Total de elementos obrigatórios: 5"
+
+      - name: Variaveis e Contexto
+        run: |
+          echo " == VARIÁVEIS E CONTEXTO == "
+          echo "Variáveis de ambiente para o workflow ${{ env.NODE_VERSION }}"
+          echo "2. contextos: Acesso a informações de ambiente"
+          echo ""
+          echo "Total de variáveis e contextos: 2"
